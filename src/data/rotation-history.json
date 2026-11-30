@@ -659,6 +659,116 @@
         "pet_000652",
         "pet_000021"
       ]
+    },
+    {
+      "round": 7,
+      "updatedAt": "2026-11-30T11:56:19+08:00",
+      "nextRotationAt": "2026-12-02T11:56:19+08:00",
+      "archetypes": [
+        {
+          "id": "burst",
+          "label": "高爆发输出"
+        },
+        {
+          "id": "balance",
+          "label": "均衡攻防"
+        },
+        {
+          "id": "energy",
+          "label": "能量经济与持续作战"
+        }
+      ],
+      "teams": [
+        {
+          "id": "r7-burst",
+          "name": "水疾袭队",
+          "category": "nuke",
+          "archetype": "burst",
+          "archetypeLabel": "高爆发输出",
+          "spiritIds": [
+            "pet_000389",
+            "pet_000458",
+            "pet_000277",
+            "pet_000133",
+            "pet_000349",
+            "pet_000293"
+          ],
+          "spiritNames": [
+            "小丑公爵",
+            "深渊蛙",
+            "饮雪狂兽",
+            "幻影灵菇",
+            "晶石蜗（莲花刚玉的样子）",
+            "徘徊爪爪"
+          ]
+        },
+        {
+          "id": "r7-balance",
+          "name": "龙铁壁队",
+          "category": "mixed",
+          "archetype": "balance",
+          "archetypeLabel": "均衡攻防",
+          "spiritIds": [
+            "pet_000228",
+            "pet_000331",
+            "pet_000073",
+            "pet_000622",
+            "pet_000139",
+            "pet_000059"
+          ],
+          "spiritNames": [
+            "魔眷鸟",
+            "伊兰亚龙",
+            "红丝绒",
+            "果实立方人",
+            "古啦多",
+            "卷毛鸭"
+          ]
+        },
+        {
+          "id": "r7-energy",
+          "name": "低耗续航队",
+          "category": "sustain",
+          "archetype": "energy",
+          "archetypeLabel": "能量经济与持续作战",
+          "spiritIds": [
+            "pet_000333",
+            "pet_000519",
+            "pet_000491",
+            "pet_000214",
+            "pet_000358",
+            "pet_000461"
+          ],
+          "spiritNames": [
+            "厉毒修萝",
+            "克莱因龙",
+            "烟花伯爵",
+            "流浪鼠",
+            "月牙雪熊",
+            "针叶巡林"
+          ]
+        }
+      ],
+      "spiritIds": [
+        "pet_000389",
+        "pet_000458",
+        "pet_000277",
+        "pet_000133",
+        "pet_000349",
+        "pet_000293",
+        "pet_000228",
+        "pet_000331",
+        "pet_000073",
+        "pet_000622",
+        "pet_000139",
+        "pet_000059",
+        "pet_000333",
+        "pet_000519",
+        "pet_000491",
+        "pet_000214",
+        "pet_000358",
+        "pet_000461"
+      ]
     }
   ]
 }
