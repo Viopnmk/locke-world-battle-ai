@@ -879,6 +879,116 @@
         "pet_000041",
         "pet_000464"
       ]
+    },
+    {
+      "round": 9,
+      "updatedAt": "2026-12-04T12:37:00+08:00",
+      "nextRotationAt": "2026-12-06T12:37:00+08:00",
+      "archetypes": [
+        {
+          "id": "burst",
+          "label": "高爆发输出"
+        },
+        {
+          "id": "balance",
+          "label": "均衡攻防"
+        },
+        {
+          "id": "energy",
+          "label": "能量经济与持续作战"
+        }
+      ],
+      "teams": [
+        {
+          "id": "r9-burst",
+          "name": "恶强攻队",
+          "category": "nuke",
+          "archetype": "burst",
+          "archetypeLabel": "高爆发输出",
+          "spiritIds": [
+            "pet_000228",
+            "pet_000389",
+            "pet_000073",
+            "pet_000040",
+            "pet_000139",
+            "pet_000347"
+          ],
+          "spiritNames": [
+            "魔眷鸟",
+            "小丑公爵",
+            "红丝绒",
+            "伊贝儿",
+            "古啦多",
+            "星光狮（月光能量的样子）"
+          ]
+        },
+        {
+          "id": "r9-balance",
+          "name": "恶铁壁队",
+          "category": "mixed",
+          "archetype": "balance",
+          "archetypeLabel": "均衡攻防",
+          "spiritIds": [
+            "pet_000451",
+            "pet_000428",
+            "pet_000121",
+            "pet_000340",
+            "pet_000349",
+            "pet_000059"
+          ],
+          "spiritNames": [
+            "秩序鱿墨",
+            "乌拉塔（极夜的样子）",
+            "芋香巨角蛛",
+            "柴渣虫",
+            "晶石蜗（莲花刚玉的样子）",
+            "卷毛鸭"
+          ]
+        },
+        {
+          "id": "r9-energy",
+          "name": "低耗循环队",
+          "category": "sustain",
+          "archetype": "energy",
+          "archetypeLabel": "能量经济与持续作战",
+          "spiritIds": [
+            "pet_000333",
+            "pet_000430",
+            "pet_000273",
+            "pet_000214",
+            "pet_000225",
+            "pet_000461"
+          ],
+          "spiritNames": [
+            "厉毒修萝",
+            "圣剑-X",
+            "冰封怨灵",
+            "流浪鼠",
+            "寂灭骨龙",
+            "针叶巡林"
+          ]
+        }
+      ],
+      "spiritIds": [
+        "pet_000228",
+        "pet_000389",
+        "pet_000073",
+        "pet_000040",
+        "pet_000139",
+        "pet_000347",
+        "pet_000451",
+        "pet_000428",
+        "pet_000121",
+        "pet_000340",
+        "pet_000349",
+        "pet_000059",
+        "pet_000333",
+        "pet_000430",
+        "pet_000273",
+        "pet_000214",
+        "pet_000225",
+        "pet_000461"
+      ]
     }
   ]
 }
