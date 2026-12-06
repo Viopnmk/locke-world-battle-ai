@@ -989,6 +989,116 @@
         "pet_000225",
         "pet_000461"
       ]
+    },
+    {
+      "round": 10,
+      "updatedAt": "2026-12-06T12:56:54+08:00",
+      "nextRotationAt": "2026-12-08T12:56:54+08:00",
+      "archetypes": [
+        {
+          "id": "burst",
+          "label": "高爆发输出"
+        },
+        {
+          "id": "balance",
+          "label": "均衡攻防"
+        },
+        {
+          "id": "energy",
+          "label": "能量经济与持续作战"
+        }
+      ],
+      "teams": [
+        {
+          "id": "r10-burst",
+          "name": "恶疾袭队",
+          "category": "nuke",
+          "archetype": "burst",
+          "archetypeLabel": "高爆发输出",
+          "spiritIds": [
+            "pet_000505",
+            "pet_000334",
+            "pet_000277",
+            "pet_000132",
+            "pet_000041",
+            "pet_000325"
+          ],
+          "spiritNames": [
+            "离心舞者",
+            "海枝枝（碧蓝珊瑚）",
+            "饮雪狂兽",
+            "幻灵菇",
+            "伊贝粉粉",
+            "蝎子王"
+          ]
+        },
+        {
+          "id": "r10-balance",
+          "name": "地稳阵队",
+          "category": "mixed",
+          "archetype": "balance",
+          "archetypeLabel": "均衡攻防",
+          "spiritIds": [
+            "pet_000071",
+            "pet_000015",
+            "pet_000112",
+            "pet_000299",
+            "pet_000358",
+            "pet_000433"
+          ],
+          "spiritNames": [
+            "火羽",
+            "罗隐",
+            "雪影娃娃",
+            "春花兔",
+            "月牙雪熊",
+            "棋骑士（白子）"
+          ]
+        },
+        {
+          "id": "r10-energy",
+          "name": "低耗节流队",
+          "category": "sustain",
+          "archetype": "energy",
+          "archetypeLabel": "能量经济与持续作战",
+          "spiritIds": [
+            "pet_000118",
+            "pet_000182",
+            "pet_000418",
+            "pet_000213",
+            "pet_000652",
+            "pet_000158"
+          ],
+          "spiritNames": [
+            "皇家狮鹫（崖间地的样子）",
+            "贝古斯",
+            "小雪人",
+            "奔波鼠",
+            "沙咔蟹",
+            "恶魔红钻"
+          ]
+        }
+      ],
+      "spiritIds": [
+        "pet_000505",
+        "pet_000334",
+        "pet_000277",
+        "pet_000132",
+        "pet_000041",
+        "pet_000325",
+        "pet_000071",
+        "pet_000015",
+        "pet_000112",
+        "pet_000299",
+        "pet_000358",
+        "pet_000433",
+        "pet_000118",
+        "pet_000182",
+        "pet_000418",
+        "pet_000213",
+        "pet_000652",
+        "pet_000158"
+      ]
     }
   ]
 }
