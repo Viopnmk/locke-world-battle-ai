@@ -26,7 +26,7 @@ import naturesData from '../data/natures.json';
 import rotationData from '../data/team-rotation.json';
 import { spiritMetrics } from './analysis';
 import type { StatKey } from './analysis';
-import { BLOODLINE_RULE_NOTE, BLOODLINE_SKILL_LIMIT } from './equip-rules';
+import { BLOODLINE_RULE_NOTE, BLOODLINE_SKILL_LIMIT, withoutRankedBans } from './equip-rules';
 import { skillById, skillsOf, spirits } from './spirits';
 import { matchup, TYPE_ORDER } from './typeChart';
 import type { TeamRotationFile } from './team-types';
@@ -370,7 +370,7 @@ function bloodGrantOf(spirit: Spirit, skill: Skill): { blood: string; level: num
 
 /** 阵容里写的技能名 → 这只精灵真正能带的技能：自带学习面优先，其次是改血脉能换到的那一招。 */
 function teamSkillFor(spirit: Spirit, name: string): TeamSkillHit | null {
-  const own = skillsOf(spirit);
+  const own = withoutRankedBans(spirit, skillsOf(spirit));
   const regular = own.find((s) => s.name === name && s.learn !== 2);
   if (regular) return { skill: regular, blood: null };
   const inherited = own.find((s) => s.name === name && s.learn === 2);
@@ -726,7 +726,8 @@ function buildGuideBaseline(spirit: Spirit, preset: PresetKey = 'burst'): BuildG
     }
     return out;
   };
-  const ownSkills = dedupeByName(skillsOf(spirit));
+  /* 排位禁用的技能不进配招候选（12/3 季中平衡：src/data/ranked-bans.json） */
+  const ownSkills = dedupeByName(withoutRankedBans(spirit, skillsOf(spirit)));
   const regularPool = ownSkills.filter((sk) => sk.learn !== 2);
   const regularNames = new Set(regularPool.map((sk) => sk.name));
   /* 普通学习面就能学到的技能，不需要靠改血脉再拿一遍，不参与「最优秀血技能」的评比 */
