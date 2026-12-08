@@ -12,7 +12,35 @@
  * 这里按「占一格」保守处理——无论实际是 4 格内还是额外一格，本站给出的配招都不超过
  * 1 个血脉技能，两种机制下都成立（待实测）。
  */
+import rankedBansData from '../data/ranked-bans.json';
 import type { ResolvedSkill, Spirit } from './types';
+
+/* ------------------------------------------------------------------ 排位技能禁用
+ * 来源：12 月 3 日版本更新公告「S5赛季季中战斗平衡性调整」。
+ * 闪耀大赛排位模式里，部分精灵进化链不能携带特定技能。只影响配招推荐（培养方案 / 阵容），
+ * 图鉴详情的学习面照常完整显示。名单在 src/data/ranked-bans.json，以后官方增删直接改那里。
+ */
+interface RankedBan { chain: string; spirits: string[]; skills: string[]; inferred?: string[] }
+const RANKED_BANS = (rankedBansData as { bans: RankedBan[] }).bans;
+const bannedBySpirit = new Map<string, Set<string>>();
+for (const ban of RANKED_BANS) {
+  for (const id of ban.spirits) {
+    const set = bannedBySpirit.get(id) ?? new Set<string>();
+    ban.skills.forEach((name) => set.add(name));
+    bannedBySpirit.set(id, set);
+  }
+}
+
+/** 这只精灵在排位模式里不能携带的技能名（没有就返回空数组）。 */
+export function rankedBannedSkills(spirit: Spirit): string[] {
+  return [...(bannedBySpirit.get(spirit.id) ?? [])];
+}
+
+/** 去掉排位禁用的「精灵 + 技能」组合。 */
+export function withoutRankedBans<T extends { name: string }>(spirit: Spirit, list: T[]): T[] {
+  const banned = bannedBySpirit.get(spirit.id);
+  return banned ? list.filter((sk) => !banned.has(sk.name)) : list;
+}
 
 export const BLOODLINE_SKILL_LIMIT = 1;
 
@@ -34,11 +62,12 @@ export function rankBloodlineSkills(spirit: Spirit, list: ResolvedSkill[]): Reso
 }
 
 /**
- * 一只精灵实际可装进配招的技能池：普通学习面（升级/技能石）全保留，
+ * 一只精灵实际可装进配招的技能池：先去掉排位禁用技能，普通学习面（升级/技能石）全保留，
  * 血脉技能只保留最值得带的 1 个（默认 limit = 1）。
  */
 export function equippableSkills(spirit: Spirit, learnset: ResolvedSkill[], limit = BLOODLINE_SKILL_LIMIT): ResolvedSkill[] {
-  const normal = learnset.filter((sk) => sk.learn !== 2);
-  const blood = rankBloodlineSkills(spirit, learnset.filter((sk) => sk.learn === 2)).slice(0, Math.max(0, limit));
+  const legal = withoutRankedBans(spirit, learnset);
+  const normal = legal.filter((sk) => sk.learn !== 2);
+  const blood = rankBloodlineSkills(spirit, legal.filter((sk) => sk.learn === 2)).slice(0, Math.max(0, limit));
   return [...normal, ...blood];
 }

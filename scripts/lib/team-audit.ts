@@ -13,7 +13,7 @@ import { matchup, TYPE_ORDER } from '../../src/lib/typeChart';
 import { skillsOf, spirits, spiritsById } from '../../src/lib/spirits';
 import { ENERGY_CAP, memberEnergy, entryEnergy, energyViolations, traitEnergyFacts } from '../../src/lib/energy';
 import { teamConflicts, traitActivation } from '../../src/lib/trait-rules';
-import { BLOODLINE_SKILL_LIMIT } from '../../src/lib/equip-rules';
+import { BLOODLINE_SKILL_LIMIT, rankedBannedSkills } from '../../src/lib/equip-rules';
 import type { ResolvedSkill, Spirit } from '../../src/lib/types';
 import type { RotationHistoryFile, TeamPreset, TeamRotationFile } from '../../src/lib/team-types';
 
@@ -179,6 +179,9 @@ export function auditRotation(rotation: TeamRotationFile, history: RotationHisto
         if (!ownNames.has(ref.name)) {
           problems.push(`${label}/${spirit.name}: 「${ref.name}」不在学习面里`);
           continue;
+        }
+        if (rankedBannedSkills(spirit).includes(ref.name)) {
+          problems.push(`${label}/${spirit.name}: 「${ref.name}」在排位模式被禁用（12/3 季中平衡）`);
         }
         const sk = own.find((s) => s.name === ref.name)!;
         chosen.push(sk);

@@ -9,6 +9,7 @@ import { spiritMetrics, STAT_KEYS, teamMetrics } from './analysis';
 import type { SpiritMetrics, TeamMetrics } from './analysis';
 import { estimateHit, DAMAGE_DISCLAIMER, DAMAGE_NOTE } from './damage';
 import type { DamageHit } from './damage';
+import { withoutRankedBans } from './equip-rules';
 import { skillsOf } from './spirits';
 import { formatMultiplier, matchup, TYPE_ORDER } from './typeChart';
 import type { ResolvedSkill, Spirit } from './types';
@@ -104,7 +105,8 @@ export function spiritBrief(spirit: Spirit, precomputed?: SpiritMetrics): LocalB
   const balanced = Math.abs(atk - spa) <= 15;
 
   /* ---------------------------------------------------------- 配招推荐 */
-  const learnable = uniqueSkills(skillsOf(spirit));
+  /* 配招建议按排位口径：去掉排位禁用的技能（src/data/ranked-bans.json） */
+  const learnable = uniqueSkills(withoutRankedBans(spirit, skillsOf(spirit)));
   const damaging = learnable.filter(isDamaging).sort(byPower);
   const support = learnable.filter((sk) => !isDamaging(sk));
   const mainCategory = physical ? '物理' : '魔法';
